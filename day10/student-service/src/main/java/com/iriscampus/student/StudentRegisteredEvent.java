@@ -1,0 +1,1 @@
+package com.iriscampus.student;public record StudentRegisteredEvent(Long studentId,String name,String department,String email){}

@@ -1,0 +1,6 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export default function Dashboard() {
+  const { user } = useAuth();
+  return <section className="dashboard-page"><span className="eyebrow">YOUR STUDENT SPACE</span><h1>Welcome, {user?.name || 'Student'} <span className="wave">✦</span></h1><p className="dashboard-lead">You're signed in. Here are a few places to continue exploring.</p><div className="dashboard-grid"><Link to="/students" className="dash-tile"><span className="feature-icon lavender">↗</span><h3>Student directory</h3><p>Explore campus profiles</p><span className="tile-arrow">→</span></Link><Link to="/courses" className="dash-tile"><span className="feature-icon mint">▤</span><h3>Courses</h3><p>Find your next learning path</p><span className="tile-arrow">→</span></Link><Link to="/about" className="dash-tile"><span className="feature-icon peach">⌑</span><h3>About Iris Campus</h3><p>Learn about the student portal</p><span className="tile-arrow">→</span></Link></div><div className="dashboard-banner"><div><span className="eyebrow">KEEP MOVING FORWARD</span><h2>Small steps make big futures.</h2></div><span className="banner-star">✦</span></div></section>;
+}

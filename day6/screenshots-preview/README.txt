@@ -1,0 +1,1 @@
+Illustrative previews only, not actual live Swagger UI screenshots. Run locally and capture genuine outputs.

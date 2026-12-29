@@ -1,0 +1,43 @@
+# Environment and secrets
+.env
+*.env.local
+!.env.example
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.log
+.mvn/wrapper/maven-wrapper.jar
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# Local uploads & generated runtime storage
+storage/
+uploads/
+*.mp4.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+playwright-report/
+test-results/
+surefire-reports/
+
+# Archives
+*.zip

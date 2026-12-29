@@ -1,0 +1,1 @@
+Illustrative previews only. They are not live Postman or MySQL screenshots. Run locally and capture actual outputs.

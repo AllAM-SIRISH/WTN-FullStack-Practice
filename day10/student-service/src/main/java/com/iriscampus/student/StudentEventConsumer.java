@@ -1,0 +1,2 @@
+package com.iriscampus.student;import org.springframework.kafka.annotation.KafkaListener;import org.springframework.stereotype.Component;
+@Component public class StudentEventConsumer {@KafkaListener(topics="student-events",groupId="iris-campus-audit") public void listen(String event){System.out.println("Student event consumed: "+event);}}

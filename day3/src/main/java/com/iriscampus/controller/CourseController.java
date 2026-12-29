@@ -1,0 +1,3 @@
+package com.iriscampus.controller;
+import com.iriscampus.entity.Course; import com.iriscampus.repository.CourseRepository; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/courses") public class CourseController {private final CourseRepository repo; public CourseController(CourseRepository r){repo=r;} @PostMapping public Course create(@RequestBody Course c){return repo.save(c);} @GetMapping public List<Course> all(){return repo.findAll();}}

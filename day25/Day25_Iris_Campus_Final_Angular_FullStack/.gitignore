@@ -1,0 +1,24 @@
+# Java / Maven
+spring-backend/target/
+*.class
+*.log
+
+# Angular / Node
+angular/node_modules/
+angular/dist/
+angular/.angular/
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Local secrets / env
+.env
+.env.*
+application-local.properties
+
+# OS
+.DS_Store
+Thumbs.db

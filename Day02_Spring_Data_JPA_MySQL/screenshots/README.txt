@@ -1,0 +1,1 @@
+Screenshots are illustrative expected-output previews, not genuine screenshots captured from a live MySQL or Postman test. Please run the app and tests locally and capture authentic evidence for submission.

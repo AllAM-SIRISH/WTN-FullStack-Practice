@@ -1,0 +1,1 @@
+Illustrative previews only, not actual Maven test results or live screenshots. Run mvn test and capture real output.

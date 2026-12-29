@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Iris Campus Day 02 - Spring Data JPA + MySQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET all students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "GET student by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/1"
+      }
+    },
+    {
+      "name": "POST save student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Sirish Allam\",\n  \"department\": \"CSE\",\n  \"email\": \"sirish@example.com\",\n  \"marks\": 94.4\n}"
+        },
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "DELETE student by ID",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/students/2"
+      }
+    },
+    {
+      "name": "Search by department CSE",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/search/department/CSE"
+      }
+    },
+    {
+      "name": "Search by student name Sirish Allam",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/search/name/Sirish%20Allam"
+      }
+    },
+    {
+      "name": "Search marks greater than 90",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/search/marks-greater-than/90"
+      }
+    }
+  ]
+}

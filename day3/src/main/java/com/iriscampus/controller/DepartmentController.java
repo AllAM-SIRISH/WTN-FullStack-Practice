@@ -1,0 +1,3 @@
+package com.iriscampus.controller;
+import com.iriscampus.entity.Department; import com.iriscampus.repository.DepartmentRepository; import org.springframework.web.bind.annotation.*; import java.util.*;
+@RestController @RequestMapping("/api/departments") public class DepartmentController {private final DepartmentRepository repo; public DepartmentController(DepartmentRepository r){repo=r;} @PostMapping public Department create(@RequestBody Department d){return repo.save(d);} @GetMapping public List<Department> all(){return repo.findAll();}}

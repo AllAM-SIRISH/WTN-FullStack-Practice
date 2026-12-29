@@ -1,0 +1,1 @@
+IMPORTANT: The PNG files are illustrative Postman-style expected-output previews, not genuine screenshots captured after running the Spring Boot app. Run the app and Postman collection locally to produce authentic tested screenshots. This distinction is documented to avoid falsely claiming live execution.

@@ -1,0 +1,19 @@
+import {Component,AfterViewInit,OnInit,ViewChild,inject} from '@angular/core';import {MatTableModule,MatTableDataSource} from '@angular/material/table';import {MatPaginator,MatPaginatorModule} from '@angular/material/paginator';import {MatSort,MatSortModule} from '@angular/material/sort';import {MatButtonModule} from '@angular/material/button';import {MatDialog,MatDialogModule} from '@angular/material/dialog';import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';import {Student} from '../models/student';import {StudentService} from '../services/student.service';import {StudentDialogComponent} from './student-dialog.component';
+@Component({standalone:true,imports:[MatTableModule,MatPaginatorModule,MatSortModule,MatButtonModule,MatDialogModule,MatProgressSpinnerModule],template:`<div class="page-head"><div><div class="eyebrow">MATERIAL DATA TABLE</div><h1>Student directory</h1><p class="lead">Sort columns, paginate records, and try the Material dialog pattern.</p></div><button mat-flat-button color="primary" (click)="load()">Refresh</button></div>
+@if(loading){<div class="state"><mat-spinner diameter="34"></mat-spinner><p>Loading records from API…</p></div>}@else if(error){<div class="failure">{{error}} <button mat-button (click)="load()">Retry</button></div>}@else{<section class="table-card"><table mat-table [dataSource]="dataSource" matSort>
+<ng-container matColumnDef="id"><th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th><td mat-cell *matCellDef="let s">{{s.id}}</td></ng-container>
+<ng-container matColumnDef="name"><th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th><td mat-cell *matCellDef="let s">{{s.name}}</td></ng-container>
+<ng-container matColumnDef="rollNumber"><th mat-header-cell *matHeaderCellDef mat-sort-header>Roll number</th><td mat-cell *matCellDef="let s">{{s.rollNumber}}</td></ng-container>
+<ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th><td mat-cell *matCellDef="let s">{{s.email}}</td></ng-container>
+<ng-container matColumnDef="department"><th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th><td mat-cell *matCellDef="let s">{{s.department}}</td></ng-container>
+<ng-container matColumnDef="year"><th mat-header-cell *matHeaderCellDef mat-sort-header>Year</th><td mat-cell *matCellDef="let s">{{s.year}}</td></ng-container>
+<ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef>Action</th><td mat-cell *matCellDef="let s"><button mat-button color="warn" (click)="confirmDelete(s)">Delete</button></td></ng-container>
+<tr mat-header-row *matHeaderRowDef="columns"></tr><tr mat-row *matRowDef="let row;columns:columns"></tr></table><mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,20]" showFirstLastButtons></mat-paginator></section>}
+`})
+export class StudentsComponent implements OnInit,AfterViewInit {
+private service=inject(StudentService);private dialog=inject(MatDialog);dataSource=new MatTableDataSource<Student>();columns=['id','name','rollNumber','email','department','year','actions'];loading=true;error='';
+@ViewChild(MatPaginator)paginator!:MatPaginator;@ViewChild(MatSort)sort!:MatSort;
+ngOnInit():void{this.load();}ngAfterViewInit():void{this.dataSource.paginator=this.paginator;this.dataSource.sort=this.sort;}
+load():void{this.loading=true;this.error='';this.service.getStudents().subscribe({next:rows=>{this.dataSource.data=rows;this.loading=false;if(this.paginator)this.dataSource.paginator=this.paginator;if(this.sort)this.dataSource.sort=this.sort;},error:e=>{this.error=e?.error?.message||'Unable to connect to Spring Boot API.';this.loading=false;}});}
+confirmDelete(s:Student):void{const ref=this.dialog.open(StudentDialogComponent,{data:{name:s.name}});ref.afterClosed().subscribe(ok=>{if(ok){this.service.deleteStudent(s.id).subscribe({next:()=>this.load(),error:e=>this.error=e?.error?.message||'Delete failed. Check backend.'});}});}
+}

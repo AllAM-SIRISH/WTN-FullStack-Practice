@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: iris-api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: student-route
+          uri: lb://student-service
+          predicates:
+            - Path=/api/students/**
+        - id: course-route
+          uri: lb://course-service
+          predicates:
+            - Path=/api/courses/**
+        - id: marks-route
+          uri: lb://marks-service
+          predicates:
+            - Path=/api/marks/**
+server:
+  port: 8080
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true

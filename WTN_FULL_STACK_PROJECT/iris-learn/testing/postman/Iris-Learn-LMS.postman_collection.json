@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Iris Learn LMS API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection routed through API Gateway (http://localhost:8080)."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" },
+    { "key": "courseId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/student",
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Priya Nair\",\n  \"email\": \"priya@irislearn.local\",\n  \"password\": \"Student@123!\"\n}" }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"student@irislearn.local\",\n  \"password\": \"Student@123!\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses & Feedback",
+      "item": [
+        { "name": "Browse Published Courses", "request": { "method": "GET", "url": "{{baseUrl}}/courses" } },
+        { "name": "Get Course Details", "request": { "method": "GET", "url": "{{baseUrl}}/courses/{{courseId}}" } },
+        { "name": "Get Course Modules", "request": { "method": "GET", "url": "{{baseUrl}}/courses/{{courseId}}/modules" } },
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/feedback",
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": 1,\n  \"rating\": 5,\n  \"reviewText\": \"Clear, practical Java course!\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enrollments & Certificates",
+      "item": [
+        {
+          "name": "Enroll in Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/enrollments",
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": 1\n}" }
+          }
+        },
+        { "name": "My Enrolled Courses", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/enrollments/my-courses" } },
+        { "name": "My Certificates", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/certificates/my-certificates" } },
+        { "name": "Verify Certificate (Public)", "request": { "method": "GET", "url": "{{baseUrl}}/certificates/verify/IRIS-2026-REPLACE" } }
+      ]
+    }
+  ]
+}

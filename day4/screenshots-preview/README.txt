@@ -1,0 +1,1 @@
+Illustrative previews only; not actual live Postman screenshots. Run the app and capture genuine outputs.

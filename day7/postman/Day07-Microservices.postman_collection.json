@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "Day 07 - Iris Campus Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Monolith (port 8080)",
+      "item": [
+        {
+          "name": "All Students",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/students"
+          }
+        },
+        {
+          "name": "All Courses",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/courses"
+          }
+        },
+        {
+          "name": "All Marks",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/marks"
+          }
+        },
+        {
+          "name": "All Departments",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/departments"
+          }
+        },
+        {
+          "name": "Students in Department 1",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/departments/1/students"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Independent Microservices",
+      "item": [
+        {
+          "name": "Student Service - All",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/students"
+          }
+        },
+        {
+          "name": "Student Service - ID 1",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/students/1"
+          }
+        },
+        {
+          "name": "Course Service - All",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/courses"
+          }
+        },
+        {
+          "name": "Course Service - ID 101",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/api/courses/101"
+          }
+        },
+        {
+          "name": "Marks Service - All",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/api/marks"
+          }
+        },
+        {
+          "name": "Marks for Student 1",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/api/marks/student/1"
+          }
+        }
+      ]
+    }
+  ]
+}

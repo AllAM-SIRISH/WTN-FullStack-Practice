@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Day 08 - Iris Campus Eureka Gateway Feign",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Eureka",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8761"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gateway Discovery Routes",
+      "item": [
+        {
+          "name": "Students list through Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/students"
+          }
+        },
+        {
+          "name": "Student 1 through Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/students/1"
+          }
+        },
+        {
+          "name": "Courses through Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/courses"
+          }
+        },
+        {
+          "name": "Course 101 through Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/courses/101"
+          }
+        },
+        {
+          "name": "Marks through Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/marks"
+          }
+        },
+        {
+          "name": "Marks for Student 1 through Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/marks/student/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenFeign from Marks to Student",
+      "item": [
+        {
+          "name": "Feign - Students list",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/api/marks-with-students/students"
+          }
+        },
+        {
+          "name": "Feign - Student 1",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8083/api/marks-with-students/students/1"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+package com.iriscampus.course;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/courses") public class CourseController {private final CourseRepository repo;public CourseController(CourseRepository repo){this.repo=repo;}
+@GetMapping public List<Course> all(){return repo.findAll();}@GetMapping("/{id}") public Course get(@PathVariable Long id){return repo.findById(id).orElseThrow(()->new NoSuchElementException("Course not found"));}
+@PostMapping public Course create(@RequestBody Course c){return repo.save(c);}@DeleteMapping("/{id}") public Map<String,String> delete(@PathVariable Long id){repo.deleteById(id);return Map.of("message","Course deleted");}}

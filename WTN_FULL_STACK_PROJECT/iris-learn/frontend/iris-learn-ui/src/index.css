@@ -1,0 +1,124 @@
+:root {
+  --iris-primary: #4338ca;
+  --iris-primary-dark: #312e81;
+  --iris-primary-light: #6366f1;
+  --iris-accent: #0ea5e9;
+  --iris-success: #10b981;
+  --iris-warning: #f59e0b;
+  --iris-danger: #ef4444;
+  --iris-bg: #f4f6fb;
+  --iris-surface: #ffffff;
+  --iris-text: #0f172a;
+  --iris-muted: #64748b;
+  --iris-border: #e2e8f0;
+  --iris-radius: 14px;
+  --iris-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--iris-bg);
+  color: var(--iris-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.btn-iris {
+  background: linear-gradient(135deg, var(--iris-primary), var(--iris-primary-light));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-iris:hover {
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(67, 56, 202, 0.3);
+}
+
+.iris-card {
+  background: var(--iris-surface);
+  border: 1px solid var(--iris-border);
+  border-radius: var(--iris-radius);
+  box-shadow: var(--iris-shadow);
+}
+
+.iris-hero {
+  background: radial-gradient(circle at top right, #6366f1 0%, #312e81 48%, #0f172a 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.iris-sidebar {
+  width: 260px;
+  min-height: calc(100vh - 64px);
+  background: #0f172a;
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.iris-sidebar .nav-link {
+  color: #cbd5e1;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.25rem;
+}
+
+.iris-sidebar .nav-link:hover {
+  background: rgba(99, 102, 241, 0.18);
+  color: #fff;
+}
+
+.iris-sidebar .nav-link.active {
+  background: linear-gradient(135deg, var(--iris-primary), var(--iris-primary-light));
+  color: #fff;
+}
+
+.course-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+}
+
+.course-thumb {
+  height: 170px;
+  width: 100%;
+  object-fit: cover;
+  border-top-left-radius: var(--iris-radius);
+  border-top-right-radius: var(--iris-radius);
+}
+
+.kpi-card {
+  border-left: 4px solid var(--iris-primary);
+}
+
+.toast-stack {
+  position: fixed;
+  top: 76px;
+  right: 20px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (max-width: 991px) {
+  .iris-sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+}

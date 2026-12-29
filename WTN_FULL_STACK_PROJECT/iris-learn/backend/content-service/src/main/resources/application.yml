@@ -1,0 +1,39 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: content-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/iris_content_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:iris_root_dev_change_me}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_FILE_SIZE_MB:200}MB
+      max-request-size: ${MAX_UPLOAD_FILE_SIZE_MB:200}MB
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-change-me-must-be-at-least-64-bytes-long-for-hs256-security-2026}
+
+iris:
+  storage:
+    content-dir: ${CONTENT_STORAGE_DIR:./storage/content}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_DEFAULT_ZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

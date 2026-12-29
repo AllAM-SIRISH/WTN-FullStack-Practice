@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "Iris Campus Day 10 APIs",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Asha\",\"department\":\"CSE\",\"email\":\"asha@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "List Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students"
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/courses",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\":\"Java\",\"department\":\"CSE\",\"credits\":4}"
+        }
+      }
+    },
+    {
+      "name": "List Courses",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses"
+      }
+    },
+    {
+      "name": "Create Mark",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/marks",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":1,\"courseId\":1,\"score\":92.5}"
+        }
+      }
+    },
+    {
+      "name": "List Marks",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/marks"
+      }
+    },
+    {
+      "name": "Student info via Feign",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks/student-info/1"
+      }
+    },
+    {
+      "name": "Course circuit breaker test",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks/course-check"
+      }
+    }
+  ]
+}

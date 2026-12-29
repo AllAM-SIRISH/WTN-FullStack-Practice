@@ -1,0 +1,4 @@
+import {Component} from '@angular/core';import {FormsModule} from '@angular/forms';import {CommonModule} from '@angular/common';
+interface StudentProfile{name:string;rollNo:string;course:string;year:number;email:string;}
+@Component({selector:'app-student',standalone:true,imports:[FormsModule,CommonModule],templateUrl:'./student.component.html',styleUrl:'./student.component.css'})
+export class StudentComponent{student:StudentProfile={name:'Aarav Sharma',rollNo:'IC2026-1042',course:'Computer Science',year:3,email:'aarav.sharma@example.com'};message='';get initials(){return this.student.name.trim().split(/\\s+/).map(x=>x[0]??'').slice(0,2).join('').toUpperCase()||'ST';}save(){this.message='Profile updated in this demo!';}reset(){this.student={name:'Aarav Sharma',rollNo:'IC2026-1042',course:'Computer Science',year:3,email:'aarav.sharma@example.com'};this.message='Demo profile restored.';}}

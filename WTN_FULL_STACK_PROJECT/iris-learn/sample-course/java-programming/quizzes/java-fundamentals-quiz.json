@@ -1,0 +1,33 @@
+{
+  "quizTitle": "Java Programming Fundamentals Final Quiz",
+  "durationMinutes": 15,
+  "passingPercentage": 60,
+  "instructorOnlyAnswerKeyNote": "Never expose correctOption to student API responses before quiz submission.",
+  "questions": [
+    {
+      "questionText": "Which component executes compiled Java bytecode?",
+      "optionA": "JDK", "optionB": "JVM", "optionC": "javac", "optionD": "Maven",
+      "correctOption": "B", "marks": 2
+    },
+    {
+      "questionText": "Which primitive type stores a 64-bit integer in Java?",
+      "optionA": "int", "optionB": "short", "optionC": "long", "optionD": "double",
+      "correctOption": "C", "marks": 2
+    },
+    {
+      "questionText": "Which OOP pillar hides internal state behind public methods?",
+      "optionA": "Inheritance", "optionB": "Encapsulation", "optionC": "Overloading", "optionD": "Casting",
+      "correctOption": "B", "marks": 2
+    },
+    {
+      "questionText": "Which keyword inherits from a Java superclass?",
+      "optionA": "implements", "optionB": "inherits", "optionC": "extends", "optionD": "super",
+      "correctOption": "C", "marks": 2
+    },
+    {
+      "questionText": "Which Java collection enforces unique elements?",
+      "optionA": "ArrayList", "optionB": "LinkedList", "optionC": "HashSet", "optionD": "Vector",
+      "correctOption": "C", "marks": 2
+    }
+  ]
+}

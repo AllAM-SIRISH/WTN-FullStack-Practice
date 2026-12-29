@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Iris Campus Day 09 Circuit Breaker & Kafka",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register student - Kafka producer",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/students",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":101,\"name\":\"Asha\",\"department\":\"CSE\"}"
+        }
+      }
+    },
+    {
+      "name": "List students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/students"
+      }
+    },
+    {
+      "name": "Course health",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/courses/health"
+      }
+    },
+    {
+      "name": "Simulate course failure",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/courses/fail"
+      }
+    },
+    {
+      "name": "Marks circuit breaker course call",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks/course-status"
+      }
+    },
+    {
+      "name": "Marks fetch student through Feign",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/api/marks/student/101"
+      }
+    },
+    {
+      "name": "Reset course service",
+      "request": {
+        "method": "POST",
+        "url": "http://localhost:8082/api/courses/reset"
+      }
+    }
+  ]
+}
